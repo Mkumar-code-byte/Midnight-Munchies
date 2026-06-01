@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDNIGHT MUNCHIES – Late Night Cloud Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0f;
+    --deep: #10101a;
+    --card: #151520;
+    --border: #252535;
+    --amber: #f5a623;
+    --amber-dark: #c8841a;
+    --red: #e8394a;
+    --cream: #f7f0e6;
+    --muted: #7a7a9a;
+    --white: #ffffff;
+    --green: #3ecf8e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* STARS BG */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.25) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 10%, rgba(255,255,255,0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 35%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 70%, rgba(255,255,255,0.25) 0%, transparent 100%),
+      radial-gradient(2px 2px at 20% 45%, rgba(245,166,35,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 75% 25%, rgba(245,166,35,0.2) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* BANNER */
+  .banner {
+    position: relative;
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(180deg, #0a0a0f 0%, #12101e 50%, #0a0a0f 100%);
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .banner::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  }
+
+  .moon-icon {
+    font-size: 3rem;
+    animation: float 4s ease-in-out infinite;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .brand-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    letter-spacing: 0.08em;
+    line-height: 0.9;
+    background: linear-gradient(135deg, #f5a623 0%, #f7e0b0 50%, #f5a623 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(245,166,35,0.4));
+  }
+
+  .brand-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .hours-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: var(--amber);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .dot-live {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(62,207,142,0.5); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(62,207,142,0); }
+  }
+
+  .est-badge {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .nav-tab {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .nav-tab:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  .nav-tab.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--black);
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 40px 16px 60px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .section.active { display: block; }
+
+  /* LOCALITY BAR */
+  .locality-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .locality-bar span { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  .locality-chip {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--cream);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .locality-chip:hover, .locality-chip.active {
+    background: rgba(245,166,35,0.15);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  /* SECTION HEADING */
+  .sec-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .sec-sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 28px;
+  }
+
+  /* CATEGORY FILTER */
+  .cat-filter {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .cat-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .cat-btn:hover, .cat-btn.active {
+    background: rgba(232,57,74,0.15);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  /* MENU GRID */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .menu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(245,166,35,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .menu-card:hover {
+    border-color: rgba(245,166,35,0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .menu-card:hover::before { opacity: 1; }
+
+  .card-emoji {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .card-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .card-veg {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border: 1.5px solid #3ecf8e;
+    border-radius: 2px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .card-veg::after {
+    content: '';
+    width: 6px; height: 6px;
+    background: #3ecf8e;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .card-nonveg {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border: 1.5px solid var(--red);
+    border-radius: 2px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .card-nonveg::after {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+
+  .card-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+  }
+
+  .add-btn {
+    background: var(--amber);
+    border: none;
+    color: var(--black);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.03em;
+  }
+
+  .add-btn:hover {
+    background: var(--amber-dark);
+    transform: scale(1.05);
+  }
+
+  /* COMBOS */
+  .combo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .combo-card {
+    background: linear-gradient(135deg, #1a1020 0%, var(--card) 100%);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .combo-card:hover {
+    border-color: var(--amber);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 50px rgba(245,166,35,0.15);
+  }
+
+  .combo-badge {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--red);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .combo-emoji { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+
+  .combo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .combo-items {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .combo-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .combo-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--amber);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--deep);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px;
+    position: relative;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--border);
+    border: none;
+    color: var(--cream);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: var(--red); }
+
+  .modal-emoji { font-size: 3.5rem; display: block; text-align: center; margin-bottom: 12px; }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    text-align: center;
+    letter-spacing: 0.06em;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+
+  .modal-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 24px;
+  }
+
+  .avail-block {
+    background: rgba(62,207,142,0.08);
+    border: 1px solid rgba(62,207,142,0.2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: var(--green);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .qty-section { margin-bottom: 20px; }
+  .qty-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .qty-btn {
+    background: var(--border);
+    border: none;
+    color: var(--cream);
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .qty-btn:hover { background: var(--amber); color: var(--black); }
+
+  .qty-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    min-width: 30px;
+    text-align: center;
+  }
+
+  .price-calc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  .price-row.total {
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 8px;
+    font-weight: 700;
+    color: var(--amber);
+    font-size: 1rem;
+  }
+
+  .modal-add-btn {
+    width: 100%;
+    background: var(--amber);
+    border: none;
+    color: var(--black);
+    padding: 14px;
+    border-radius: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .modal-add-btn:hover { background: var(--amber-dark); transform: scale(1.02); }
+
+  /* LOCALITY SELECT in modal */
+  .locality-select {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--cream);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    margin-bottom: 16px;
+    cursor: pointer;
+    appearance: none;
+    outline: none;
+  }
+
+  .locality-select:focus { border-color: var(--amber); }
+
+  /* VARIANT OPTIONS */
+  .variant-grid {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .variant-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .variant-btn.selected {
+    background: rgba(245,166,35,0.15);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  /* CART */
+  .cart-section {}
+
+  .cart-empty {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+  }
+
+  .cart-empty-icon { font-size: 4rem; display: block; margin-bottom: 16px; opacity: 0.4; }
+
+  .cart-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+
+  .cart-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cart-item-emoji { font-size: 1.8rem; }
+
+  .cart-item-info { flex: 1; }
+
+  .cart-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .cart-item-variant { font-size: 0.75rem; color: var(--muted); }
+
+  .cart-item-right { text-align: right; }
+
+  .cart-item-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--amber);
+  }
+
+  .cart-remove {
+    background: none;
+    border: none;
+    color: var(--red);
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .cart-summary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .cart-summary h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+    color: var(--cream);
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .summary-row.total {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  .checkout-btn {
+    width: 100%;
+    background: var(--amber);
+    border: none;
+    color: var(--black);
+    padding: 16px;
+    border-radius: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .checkout-btn:hover { background: var(--amber-dark); }
+
+  /* TRACK ORDER */
+  .track-section {}
+
+  .track-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .track-input {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--cream);
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    min-width: 200px;
+  }
+
+  .track-input:focus { border-color: var(--amber); }
+
+  .track-btn {
+    background: var(--amber);
+    border: none;
+    color: var(--black);
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .track-btn:hover { background: var(--amber-dark); }
+
+  .order-status {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .order-id-text {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .order-id-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--amber);
+  }
+
+  .status-pill {
+    background: rgba(62,207,142,0.15);
+    border: 1px solid rgba(62,207,142,0.3);
+    color: var(--green);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .progress-track {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .progress-track::before {
+    content: '';
+    position: absolute;
+    top: 18px; left: 0; right: 0;
+    height: 2px;
+    background: var(--border);
+    z-index: 0;
+  }
+
+  .progress-track::after {
+    content: '';
+    position: absolute;
+    top: 18px; left: 0;
+    width: 60%;
+    height: 2px;
+    background: var(--amber);
+    z-index: 1;
+    transition: width 1s ease;
+  }
+
+  .progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+  }
+
+  .step-circle {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    border: 2px solid var(--border);
+  }
+
+  .step-circle.done {
+    background: var(--amber);
+    border-color: var(--amber);
+  }
+
+  .step-circle.active {
+    background: none;
+    border-color: var(--amber);
+    animation: stepPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes stepPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245,166,35,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(245,166,35,0); }
+  }
+
+  .step-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-align: center;
+    max-width: 60px;
+  }
+
+  /* PAYMENT */
+  .payment-section {}
+
+  .payment-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .pay-method {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .pay-method:hover, .pay-method.selected {
+    border-color: var(--amber);
+    background: rgba(245,166,35,0.05);
+  }
+
+  .pay-icon { font-size: 2rem; display: block; margin-bottom: 10px; }
+
+  .pay-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .pay-desc { font-size: 0.75rem; color: var(--muted); }
+
+  .pay-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+
+  .pay-form h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--deep);
+    border: 1px solid var(--border);
+    color: var(--cream);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--amber); }
+
+  .pay-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+    border: none;
+    color: var(--black);
+    padding: 16px;
+    border-radius: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(245,166,35,0.3);
+  }
+
+  .pay-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(245,166,35,0.4);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 48px 20px 32px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+
+  .footer-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--cream);
+  }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .localities-footer {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .localities-footer span {
+    color: var(--amber);
+    font-weight: 500;
+  }
+
+  .footer-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 24px 0;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .copyright {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 24px;
+    background: var(--green);
+    color: #003320;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* CART BADGE */
+  .cart-badge {
+    background: var(--red);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  /* SUCCESS */
+  .order-placed {
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .order-placed-icon { font-size: 5rem; display: block; margin-bottom: 16px; animation: bounce 0.6s ease; }
+
+  @keyframes bounce {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  .order-placed h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--green);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+
+  .order-placed p { color: var(--muted); font-size: 0.9rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .brand-title { font-size: 3.5rem; }
+    .nav-tab { padding: 8px 14px; font-size: 0.78rem; }
+    .modal { padding: 24px 18px; }
+    .progress-step .step-label { font-size: 0.6rem; max-width: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BANNER -->
+<div class="banner">
+  <span class="moon-icon">🌙</span>
+  <h1 class="brand-title">MIDNIGHT MUNCHIES</h1>
+  <p class="brand-sub">Cloud Kitchen · Est. 2026</p>
+  <div class="hours-badge">
+    <span class="dot-live"></span>
+    Open 11:00 PM – 3:00 AM · Every Night
+  </div>
+  <p class="est-badge">Narengi · Bonda · Birkuchi · Aam Gaon</p>
+</div>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('menu')">🍽️ Menu</button>
+  <button class="nav-tab" onclick="showSection('combos')">🎁 Combos</button>
+  <button class="nav-tab" onclick="showSection('cart')">🛒 Cart <span class="cart-badge" id="cartBadge">0</span></button>
+  <button class="nav-tab" onclick="showSection('track')">📍 Track Order</button>
+  <button class="nav-tab" onclick="showSection('payment')">💳 Payment</button>
+</nav>
+
+<!-- SECTION: MENU -->
+<div class="section active" id="menu">
+  <h2 class="sec-heading">Our Menu</h2>
+  <p class="sec-sub">Fresh & hot, crafted for your late-night cravings 🌙</p>
+
+  <div class="locality-bar">
+    <span>Deliver to:</span>
+    <button class="locality-chip active" onclick="selectLocality(this,'Narengi')">📍 Narengi</button>
+    <button class="locality-chip" onclick="selectLocality(this,'Bonda')">📍 Bonda</button>
+    <button class="locality-chip" onclick="selectLocality(this,'Birkuchi')">📍 Birkuchi</button>
+    <button class="locality-chip" onclick="selectLocality(this,'Aam Gaon')">📍 Aam Gaon</button>
+  </div>
+
+  <div class="cat-filter">
+    <button class="cat-btn active" onclick="filterCat(this,'all')">All</button>
+    <button class="cat-btn" onclick="filterCat(this,'veg')">🌿 Veg</button>
+    <button class="cat-btn" onclick="filterCat(this,'nonveg')">🍖 Non-Veg</button>
+    <button class="cat-btn" onclick="filterCat(this,'drinks')">🥤 Drinks</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+</div>
+
+<!-- SECTION: COMBOS -->
+<div class="section" id="combos">
+  <h2 class="sec-heading">Combo Deals</h2>
+  <p class="sec-sub">Best value pairings starting from ₹129 🔥</p>
+  <div class="combo-grid" id="comboGrid"></div>
+</div>
+
+<!-- SECTION: CART -->
+<div class="section" id="cart">
+  <h2 class="sec-heading">Your Cart</h2>
+  <p class="sec-sub">Review your order before placing it</p>
+  <div id="cartContent"></div>
+</div>
+
+<!-- SECTION: TRACK ORDER -->
+<div class="section" id="track">
+  <h2 class="sec-heading">Track My Order</h2>
+  <p class="sec-sub">Enter your order ID to check real-time status</p>
+
+  <div class="track-input-group">
+    <input class="track-input" type="text" placeholder="Enter Order ID (e.g. MM-2847)" id="trackInput">
+    <button class="track-btn" onclick="trackOrder()">TRACK</button>
+  </div>
+
+  <div id="trackResult" style="display:none" class="order-status">
+    <div class="status-header">
+      <div>
+        <div class="order-id-text">Order ID</div>
+        <div class="order-id-num" id="trackOrderId">MM-2847</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">Delivering to <span id="trackLocality" style="color:var(--amber)">Narengi</span></div>
+      </div>
+      <div>
+        <div class="status-pill">🛵 On the Way</div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:6px;text-align:right">ETA: ~20 mins</div>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-step">
+        <div class="step-circle done">✓</div>
+        <div class="step-label">Order Placed</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-circle done">✓</div>
+        <div class="step-label">Confirmed</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-circle active">👨‍🍳</div>
+        <div class="step-label">Preparing</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-circle">🛵</div>
+        <div class="step-label">On the Way</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-circle">🏠</div>
+        <div class="step-label">Delivered</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: PAYMENT -->
+<div class="section" id="payment">
+  <h2 class="sec-heading">Payment</h2>
+  <p class="sec-sub">Choose your preferred payment method</p>
+
+  <div class="payment-methods">
+    <div class="pay-method selected" onclick="selectPayMethod(this)" data-method="UPI">
+      <span class="pay-icon">📱</span>
+      <div class="pay-name">UPI / GPay</div>
+      <div class="pay-desc">Google Pay, PhonePe, Paytm</div>
+    </div>
+    <div class="pay-method" onclick="selectPayMethod(this)" data-method="COD">
+      <span class="pay-icon">💵</span>
+      <div class="pay-name">Cash on Delivery</div>
+      <div class="pay-desc">Pay when you receive</div>
+    </div>
+    <div class="pay-method" onclick="selectPayMethod(this)" data-method="Card">
+      <span class="pay-icon">💳</span>
+      <div class="pay-name">Debit / Credit Card</div>
+      <div class="pay-desc">Visa, Mastercard, RuPay</div>
+    </div>
+    <div class="pay-method" onclick="selectPayMethod(this)" data-method="Wallet">
+      <span class="pay-icon">👛</span>
+      <div class="pay-name">Wallets</div>
+      <div class="pay-desc">Paytm Wallet, Mobikwik</div>
+    </div>
+  </div>
+
+  <div class="pay-form" id="payForm">
+    <h3>📋 ORDER SUMMARY & DETAILS</h3>
+    <div id="paymentSummary">
+      <p style="color:var(--muted);font-size:0.85rem;">Your cart is empty. Add items from the menu first.</p>
+    </div>
+    <br>
+
+    <div class="form-group">
+      <label class="form-label">Your Name</label>
+      <input type="text" class="form-input" placeholder="Enter your name" id="payName">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input type="tel" class="form-input" placeholder="+91 XXXXXXXXXX" id="payPhone">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Delivery Address</label>
+      <input type="text" class="form-input" placeholder="House No., Street, Area" id="payAddress">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Locality</label>
+      <select class="locality-select" id="payLocality">
+        <option>Narengi</option>
+        <option>Bonda</option>
+        <option>Birkuchi</option>
+        <option>Aam Gaon</option>
+      </select>
+    </div>
+    <div id="payMethodFields"></div>
+
+    <button class="pay-btn" onclick="placeOrder()">🌙 PLACE ORDER</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <span class="modal-emoji" id="modalEmoji">🍝</span>
+    <h2 class="modal-title" id="modalTitle">Item Name</h2>
+    <p class="modal-subtitle" id="modalDesc">Description</p>
+
+    <div class="avail-block">
+      <span>🕐</span>
+      <div>
+        <div style="font-weight:600;margin-bottom:2px">Available 11:00 PM – 3:00 AM</div>
+        <div style="color:rgba(62,207,142,0.7);font-size:0.78rem">Delivering to: <span id="modalLocality" style="color:var(--green)">Narengi</span></div>
+      </div>
+    </div>
+
+    <div id="variantSection" style="display:none">
+      <div class="qty-label">Choose Variant</div>
+      <div class="variant-grid" id="variantGrid"></div>
+    </div>
+
+    <div class="qty-section">
+      <div class="qty-label">Quantity</div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span class="qty-num" id="qtyNum">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <div class="price-calc">
+      <div class="price-row">
+        <span id="priceLabel">Price per item</span>
+        <span id="pricePerItem">₹0</span>
+      </div>
+      <div class="price-row">
+        <span>Quantity</span>
+        <span id="priceQty">× 1</span>
+      </div>
+      <div class="price-row">
+        <span>Delivery</span>
+        <span style="color:var(--green)">FREE 🎉</span>
+      </div>
+      <div class="price-row total">
+        <span>Total</span>
+        <span id="priceTotal">₹0</span>
+      </div>
+    </div>
+
+    <button class="modal-add-btn" onclick="addToCart()">ADD TO CART 🛒</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Added to cart!</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">🌙 MIDNIGHT MUNCHIES</div>
+  <div class="footer-tagline">"Because hunger never sleeps."</div>
+
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <span>99xxxxxx80</span>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">✉️</div>
+      <span>midnightmunchies2026@gmail.com</span>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🕐</div>
+      <span>11:00 PM – 3:00 AM Daily</span>
+    </div>
+  </div>
+
+  <div class="localities-footer">
+    Serving: <span>Narengi</span> · <span>Bonda</span> · <span>Birkuchi</span> · <span>Aam Gaon</span>
+  </div>
+
+  <div class="footer-divider"></div>
+  <div class="copyright">© 2026 Midnight Munchies. All rights reserved. Cloud Kitchen, Guwahati.</div>
+</footer>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+
+const menuItems = [
+  { id:1, emoji:'🍝', name:'White Sauce Pasta', desc:'Creamy béchamel sauce with penne pasta & herbs', price:149, type:'veg', category:'veg', variants:[] },
+  { id:2, emoji:'🍗', name:'Chicken Dry-Fry', desc:'Spicy stir-fried chicken with Indian spices', price:199, type:'nonveg', category:'nonveg', variants:[] },
+  { id:3, emoji:'🫓', name:'Tawa Roti', desc:'Fresh whole wheat roti cooked on tawa (per 2)', price:30, type:'veg', category:'veg', variants:[] },
+  { id:4, emoji:'🍟', name:'French Fries', desc:'Crispy golden fries in your choice of flavour', price:89, type:'veg', category:'veg', variants:['Plain','Peri-Peri','Cheesy'], variantExtra:{Plain:0,PeriPeri:20,Cheesy:30} },
+  { id:5, emoji:'🧀', name:'Paneer Chilli', desc:'Succulent paneer cubes tossed in Indo-Chinese chilli sauce', price:169, type:'veg', category:'veg', variants:[] },
+  { id:6, emoji:'🥪', name:'Sandwich', desc:'Soft bread loaded with fresh fillings', price:79, type:'veg', category:'veg', variants:['Veg','Chicken'], variantExtra:{Veg:0,Chicken:20} },
+  { id:7, emoji:'🥔', name:'Nepali Style Allu-Dum', desc:'Slow-cooked baby potatoes in Nepali-style spiced gravy', price:129, type:'veg', category:'veg', variants:[] },
+  { id:8, emoji:'🍚', name:'Fried Rice', desc:'Wok-tossed fried rice packed with flavour', price:119, type:'veg', category:'veg', variants:['Veg','Chicken'], variantExtra:{Veg:0,Chicken:30} },
+  { id:9, emoji:'🍚', name:'Steam Rice', desc:'Plain steamed basmati rice', price:59, type:'veg', category:'veg', variants:[] },
+  { id:10, emoji:'🥟', name:'Chicken Momo', desc:'Juicy steamed/fried momos with spicy chutney (8 pcs)', price:149, type:'nonveg', category:'nonveg', variants:[] },
+  { id:11, emoji:'🥘', name:'Chicken Phalle', desc:'Traditional Nepali dish – soft flour wraps with spiced chicken', price:179, type:'nonveg', category:'nonveg', variants:[] },
+  { id:12, emoji:'🍲', name:'Masala Chicken', desc:'Rich tomato-onion gravy with tender chicken pieces', price:219, type:'nonveg', category:'nonveg', variants:[] },
+  { id:13, emoji:'🥚', name:'Masala Egg', desc:'Egg in bold masala gravy or dry stir-fry', price:99, type:'nonveg', category:'nonveg', variants:['Dry','Curry'], variantExtra:{Dry:0,Curry:10} },
+  { id:14, emoji:'🥛', name:'Lassi', desc:'Thick chilled lassi to cool you down', price:69, type:'veg', category:'drinks', variants:['Sweet','Salty'], variantExtra:{Sweet:0,Salty:0} },
+];
+
+const combos = [
+  { id:101, emoji:'🍟☕', name:'Fries + Cold Coffee', desc:'French Fries (Plain) + Chilled Cold Coffee', price:129, badge:'BESTSELLER', items:['French Fries (Plain)','Cold Coffee 250ml'] },
+  { id:102, emoji:'🍝🫧', name:'Pasta + Masala Soda', desc:'White Sauce Pasta + Refreshing Masala Soda', price:179, badge:'POPULAR', items:['White Sauce Pasta','Masala Soda 300ml'] },
+  { id:103, emoji:'🥪🥤', name:'Veg Cheese Sandwich + Coke', desc:'Veg Cheese Sandwich + 250ml Coca-Cola', price:139, badge:'GREAT VALUE', items:['Veg Cheese Sandwich','250ml Coca-Cola'] },
+  { id:104, emoji:'🍗🍚', name:'Chicken Dry-Fry + Veg Fried Rice', desc:'Spicy Chicken Dry-Fry paired with Veg Fried Rice', price:299, badge:'COMBO KING', items:['Chicken Dry-Fry','Veg Fried Rice'] },
+  { id:105, emoji:'🥔🍚', name:'Allu-Dum + Steam Rice', desc:'Nepali Allu-Dum with fluffy Steam Rice', price:169, badge:'NEPALI SPECIAL', items:['Nepali Allu-Dum','Steam Rice'] },
+  { id:106, emoji:'🧀🍚', name:'Paneer Chilli + Veg Fried Rice', desc:'Paneer Chilli with wok-tossed Veg Fried Rice', price:259, badge:'VEG FEAST', items:['Paneer Chilli','Veg Fried Rice'] },
+  { id:107, emoji:'🥟🥤', name:'Chicken Momo + Coke', desc:'8-pc Chicken Momo + 250ml Coca-Cola', price:189, badge:'STREET STYLE', items:['Chicken Momo (8 pcs)','250ml Coca-Cola'] },
+  { id:108, emoji:'🍲🫓', name:'Masala Chicken + Tawa Roti', desc:'Rich Masala Chicken with 2 Tawa Rotis', price:229, badge:'COMFORT MEAL', items:['Masala Chicken','Tawa Roti (×2)'] },
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let cart = [];
+let selectedLocality = 'Narengi';
+let currentItem = null;
+let currentQty = 1;
+let selectedVariant = null;
+let selectedPayMethod = 'UPI';
+
+// ─── RENDER MENU ─────────────────────────────────────────────────────────────
+function renderMenu(filter = 'all') {
+  const grid = document.getElementById('menuGrid');
+  const items = filter === 'all' ? menuItems : menuItems.filter(i => i.category === filter);
+  grid.innerHTML = items.map(item => `
+    <div class="menu-card" onclick="openModal(${item.id})">
+      <span class="card-${item.type}"></span>
+      <span class="card-emoji">${item.emoji}</span>
+      <div class="card-name">${item.name}</div>
+      <div class="card-desc">${item.desc}</div>
+      ${item.variants.length ? `<div style="font-size:0.75rem;color:var(--muted);margin-bottom:8px">🔀 ${item.variants.join(' / ')}</div>` : ''}
+      <div class="card-bottom">
+        <div class="card-price">₹${item.price}${item.variants.length?'+':''}</div>
+        <button class="add-btn" onclick="event.stopPropagation(); openModal(${item.id})">+ ADD</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCombos() {
+  const grid = document.getElementById('comboGrid');
+  grid.innerHTML = combos.map(combo => `
+    <div class="combo-card" onclick="openComboModal(${combo.id})">
+      <div class="combo-badge">${combo.badge}</div>
+      <span class="combo-emoji">${combo.emoji}</span>
+      <div class="combo-name">${combo.name}</div>
+      <div class="combo-items">📦 ${combo.items.join(' + ')}</div>
+      <div class="combo-bottom">
+        <div class="combo-price">₹${combo.price}</div>
+        <button class="add-btn" onclick="event.stopPropagation(); openComboModal(${combo.id})">+ ADD</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── SECTION NAV ─────────────────────────────────────────────────────────────
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = ['menu','combos','cart','track','payment'];
+  document.querySelectorAll('.nav-tab')[tabs.indexOf(id)].classList.add('active');
+  if (id === 'cart') renderCart();
+  if (id === 'payment') updatePaymentSummary();
+}
+
+// ─── LOCALITY ─────────────────────────────────────────────────────────────────
+function selectLocality(el, loc) {
+  document.querySelectorAll('.locality-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  selectedLocality = loc;
+}
+
+// ─── CATEGORY FILTER ──────────────────────────────────────────────────────────
+function filterCat(el, cat) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderMenu(cat);
+}
+
+// ─── MODAL ────────────────────────────────────────────────────────────────────
+function openModal(id) {
+  const item = menuItems.find(i => i.id === id);
+  currentItem = {...item, isCombo: false};
+  currentQty = 1;
+  selectedVariant = item.variants.length ? item.variants[0] : null;
+
+  document.getElementById('modalEmoji').textContent = item.emoji;
+  document.getElementById('modalTitle').textContent = item.name;
+  document.getElementById('modalDesc').textContent = item.desc;
+  document.getElementById('modalLocality').textContent = selectedLocality;
+  document.getElementById('qtyNum').textContent = 1;
+
+  // Variants
+  const vs = document.getElementById('variantSection');
+  const vg = document.getElementById('variantGrid');
+  if (item.variants.length) {
+    vs.style.display = 'block';
+    vg.innerHTML = item.variants.map((v,i) => `
+      <button class="variant-btn ${i===0?'selected':''}" onclick="selectVariant(this,'${v}')">${v}</button>
+    `).join('');
+    selectedVariant = item.variants[0];
+  } else {
+    vs.style.display = 'none';
+    selectedVariant = null;
+  }
+
+  updatePriceCalc();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openComboModal(id) {
+  const combo = combos.find(c => c.id === id);
+  currentItem = {...combo, isCombo: true, type:'combo'};
+  currentQty = 1;
+  selectedVariant = null;
+
+  document.getElementById('modalEmoji').textContent = combo.emoji;
+  document.getElementById('modalTitle').textContent = combo.name;
+  document.getElementById('modalDesc').textContent = '📦 ' + combo.items.join(' + ');
+  document.getElementById('modalLocality').textContent = selectedLocality;
+  document.getElementById('qtyNum').textContent = 1;
+  document.getElementById('variantSection').style.display = 'none';
+
+  updatePriceCalc();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function selectVariant(el, v) {
+  document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedVariant = v;
+  updatePriceCalc();
+}
+
+function changeQty(d) {
+  currentQty = Math.max(1, Math.min(10, currentQty + d));
+  document.getElementById('qtyNum').textContent = currentQty;
+  updatePriceCalc();
+}
+
+function getItemPrice() {
+  if (!currentItem) return 0;
+  let base = currentItem.price;
+  if (selectedVariant && currentItem.variantExtra) {
+    const key = selectedVariant.replace('-','');
+    base += (currentItem.variantExtra[selectedVariant] || 0);
+  }
+  return base;
+}
+
+function updatePriceCalc() {
+  const p = getItemPrice();
+  document.getElementById('priceLabel').textContent = selectedVariant ? `Price (${selectedVariant})` : 'Price per item';
+  document.getElementById('pricePerItem').textContent = `₹${p}`;
+  document.getElementById('priceQty').textContent = `× ${currentQty}`;
+  document.getElementById('priceTotal').textContent = `₹${p * currentQty}`;
+}
+
+function addToCart() {
+  if (!currentItem) return;
+  const price = getItemPrice();
+  const variantLabel = selectedVariant ? ` (${selectedVariant})` : '';
+  cart.push({
+    id: Date.now(),
+    emoji: currentItem.emoji,
+    name: currentItem.name + variantLabel,
+    price,
+    qty: currentQty,
+    total: price * currentQty,
+    locality: selectedLocality
+  });
+  updateCartBadge();
+  closeModal();
+  showToast(`${currentItem.emoji} ${currentItem.name} added!`);
+}
+
+// ─── CART ─────────────────────────────────────────────────────────────────────
+function renderCart() {
+  const container = document.getElementById('cartContent');
+  if (!cart.length) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <span class="cart-empty-icon">🛒</span>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.06em;color:var(--muted);margin-bottom:8px">YOUR CART IS EMPTY</h3>
+        <p>Browse our menu and add your favourite items!</p>
+        <button class="add-btn" style="margin-top:20px;padding:12px 28px;font-size:0.9rem" onclick="showSection('menu')">🍽️ Go to Menu</button>
+      </div>`;
+    return;
+  }
+
+  const subtotal = cart.reduce((s,i) => s+i.total, 0);
+  const tax = Math.round(subtotal * 0.05);
+
+  container.innerHTML = `
+    <div class="cart-items">
+      ${cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-emoji">${item.emoji}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-variant">Qty: ${item.qty} · 📍 ${item.locality}</div>
+          </div>
+          <div class="cart-item-right">
+            <div class="cart-item-price">₹${item.total}</div>
+            <button class="cart-remove" onclick="removeFromCart(${item.id})">✕ Remove</button>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="cart-summary">
+      <h3>ORDER SUMMARY</h3>
+      <div class="summary-row"><span>Subtotal</span><span>₹${subtotal}</span></div>
+      <div class="summary-row"><span>GST (5%)</span><span>₹${tax}</span></div>
+      <div class="summary-row"><span>Delivery</span><span style="color:var(--green)">FREE 🎉</span></div>
+      <div class="summary-row total"><span>Grand Total</span><span>₹${subtotal + tax}</span></div>
+    </div>
+    <button class="checkout-btn" onclick="showSection('payment')">PROCEED TO PAYMENT →</button>`;
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartBadge();
+  renderCart();
+  updatePaymentSummary();
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((s,i) => s+i.qty, 0);
+  document.getElementById('cartBadge').textContent = total;
+}
+
+// ─── PAYMENT ──────────────────────────────────────────────────────────────────
+function updatePaymentSummary() {
+  const container = document.getElementById('paymentSummary');
+  if (!cart.length) {
+    container.innerHTML = '<p style="color:var(--muted);font-size:0.85rem">Your cart is empty. Add items from the menu first.</p>';
+    return;
+  }
+  const subtotal = cart.reduce((s,i) => s+i.total, 0);
+  const tax = Math.round(subtotal * 0.05);
+  container.innerHTML = `
+    <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">${cart.map(i=>`${i.emoji} ${i.name} ×${i.qty}`).join(' · ')}</div>
+    <div class="price-row"><span>Subtotal</span><span>₹${subtotal}</span></div>
+    <div class="price-row"><span>GST (5%)</span><span>₹${tax}</span></div>
+    <div class="price-row total" style="border-top:1px solid var(--border);padding-top:10px;margin-top:6px;font-weight:700;color:var(--amber)"><span>Total Payable</span><span>₹${subtotal+tax}</span></div>
+  `;
+}
+
+function selectPayMethod(el) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPayMethod = el.dataset.method;
+  const fields = document.getElementById('payMethodFields');
+  if (selectedPayMethod === 'UPI') {
+    fields.innerHTML = `<div class="form-group"><label class="form-label">UPI ID</label><input class="form-input" type="text" placeholder="yourname@upi"></div>`;
+  } else if (selectedPayMethod === 'Card') {
+    fields.innerHTML = `
+      <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" type="text" placeholder="XXXX XXXX XXXX XXXX" maxlength="19"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" type="text" placeholder="MM/YY"></div>
+        <div class="form-group"><label class="form-label">CVV</label><input class="form-input" type="text" placeholder="•••" maxlength="3"></div>
+      </div>`;
+  } else {
+    fields.innerHTML = '';
+  }
+}
+
+function placeOrder() {
+  if (!cart.length) { showToast('🛒 Please add items first!'); return; }
+  const name = document.getElementById('payName').value.trim();
+  const phone = document.getElementById('payPhone').value.trim();
+  const addr = document.getElementById('payAddress').value.trim();
+  if (!name || !phone || !addr) { showToast('⚠️ Please fill all details!'); return; }
+
+  const orderId = 'MM-' + Math.floor(1000 + Math.random() * 9000);
+  document.getElementById('payForm').innerHTML = `
+    <div class="order-placed">
+      <span class="order-placed-icon">🎉</span>
+      <h2>ORDER PLACED!</h2>
+      <p style="font-size:1rem;color:var(--amber);font-family:'Bebas Neue',sans-serif;letter-spacing:0.08em;margin:8px 0">${orderId}</p>
+      <p>Your order is being prepared with love 🌙<br>Expected delivery in <strong style="color:var(--amber)">20–35 minutes</strong></p>
+      <p style="margin-top:16px;font-size:0.8rem">Delivering to <strong>${document.getElementById('payLocality').value}</strong></p>
+      <button class="add-btn" style="margin-top:24px;padding:12px 28px;font-size:0.9rem" onclick="goTrackOrder('${orderId}')">📍 Track Your Order</button>
+    </div>`;
+  cart = [];
+  updateCartBadge();
+}
+
+function goTrackOrder(id) {
+  showSection('track');
+  document.getElementById('trackInput').value = id;
+  trackOrder();
+}
+
+// ─── TRACK ────────────────────────────────────────────────────────────────────
+function trackOrder() {
+  const input = document.getElementById('trackInput').value.trim();
+  if (!input) { showToast('⚠️ Enter an Order ID'); return; }
+  document.getElementById('trackOrderId').textContent = input;
+  document.getElementById('trackLocality').textContent = selectedLocality;
+  document.getElementById('trackResult').style.display = 'block';
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderMenu();
+renderCombos();
+updateCartBadge();
+selectPayMethod(document.querySelector('.pay-method'));
+</script>
+</body>
+</html>
